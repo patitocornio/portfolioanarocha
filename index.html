@@ -30,6 +30,26 @@
       overflow-x: hidden;
     }
 
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
     /* Navigation */
     nav {
       position: fixed;
@@ -42,6 +62,8 @@
       align-items: center;
       padding: 24px 16px;
       pointer-events: none;
+      opacity: 0;
+      animation: fadeIn 1.2s ease-out 0.3s forwards;
     }
 
     nav ul {
@@ -156,6 +178,8 @@
       color: #fff;
       white-space: nowrap;
       line-height: 1;
+      opacity: 0;
+      animation: fadeInUp 1.2s ease-out 0.6s forwards;
     }
 
     .learn-more {
@@ -170,6 +194,8 @@
       cursor: pointer;
       transition: all 0.4s ease;
       white-space: nowrap;
+      opacity: 0;
+      animation: fadeInUp 1.2s ease-out 0.9s forwards;
     }
 
     .learn-more:hover {
@@ -186,7 +212,8 @@
       z-index: 3;
       color: #fff;
       font-size: 28px;
-      animation: bounce 2s infinite;
+      animation: bounce 2s infinite, fadeIn 1.2s ease-out 1.4s forwards;
+      opacity: 0;
       cursor: pointer;
       text-decoration: none;
     }
@@ -385,11 +412,11 @@
 
   <nav>
     <ul>
-      <li><a href="#projects">experience professionelle</a></li>
-      <li><a href="#experience">photographie</a></li>
-      <li><a href="#photography">video</a></li>
-      <li><a href="#drawings">illustration</a></li>
-      <li><a href="#drawings">cv</a></li>
+      <li><a href="experience.html">experience professionelle</a></li>
+      <li><a href="photographie.html">photographie</a></li>
+      <li><a href="video.html">video</a></li>
+      <li><a href="illustration.html">illustration</a></li>
+      <li><a href="cv.html">cv</a></li>
     </ul>
   </nav>
 
@@ -409,7 +436,7 @@
     <div class="overlay"></div>
 
     <div class="hero-content">
-      <h1>ana portfolio</h1>
+      <h1>ana r portfolio</h1>
       <button class="learn-more">Learn More</button>
     </div>
 
@@ -431,13 +458,13 @@
   </section>
 
   <footer>
-    <h3 class="footer-title">Contact</h3>
+    <h3 class="footer-title">Conact me !</h3>
     <div class="contact-line">
       <a href="https://www.linkedin.com/in/ana-sofia-medina-rocha-789074311" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="mailto:rocha.ana3442@gmail.com">rocha.ana3442@gmail.com</a>
       <span>07 66 37 31 88</span>
     </div>
-    <p class="copyright">&copy; coded on github</p>
+    <p class="copyright">&copy; Developed on GitHub using open-source materials.</p>
   </footer>
 
   <script>
