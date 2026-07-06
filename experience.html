@@ -278,6 +278,7 @@
       justify-content: center;
       align-items: center;
       padding: 80px 60px;
+      gap: 20px;
     }
 
     .modal-close {
@@ -303,18 +304,18 @@
     }
 
     .modal-slide {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 24px;
       width: 100%;
-      height: 100%;
+      min-height: 0;
     }
 
     .modal-image-wrap {
-      flex: 1;
       width: 100%;
+      height: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -323,8 +324,44 @@
 
     .modal-image-wrap img {
       max-width: 100%;
-      max-height: 70vh;
+      max-height: 60vh;
       object-fit: contain;
+    }
+
+    .modal-thumbnails {
+      display: flex;
+      gap: 10px;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 10px 4px;
+      pointer-events: auto;
+    }
+
+    .modal-thumbnails.hidden {
+      display: none;
+    }
+
+    .modal-thumb {
+      flex: 0 0 auto;
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+      border: 1px solid transparent;
+      background: #f4f4f4;
+      pointer-events: auto;
+    }
+
+    .modal-thumb:hover {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .modal-thumb.active {
+      opacity: 1;
+      border-color: #000;
     }
 
     .modal-description {
@@ -336,6 +373,7 @@
       text-align: center;
       max-width: 700px;
       padding: 0 20px;
+      pointer-events: auto;
     }
 
     .modal-arrow {
@@ -507,18 +545,8 @@
         padding: 70px 20px;
       }
 
-      .modal-arrow {
-        top: auto;
-        bottom: 80px;
-        transform: none;
-      }
-
-      .modal-arrow.prev {
-        left: 20px;
-      }
-
-      .modal-arrow.next {
-        right: 20px;
+      .modal-image-wrap img {
+        max-height: 50vh;
       }
 
       .hover-footer .contact-line {
@@ -532,10 +560,11 @@
 
   <nav>
     <ul>
+      <li><a href="index.html">accueil</a></li>
       <li><a href="experience.html">experience professionelle</a></li>
       <li><a href="photographie.html">photographie</a></li>
-      <li><a href="video.html">video</a></li>
       <li><a href="illustration.html">illustration</a></li>
+      <li><a href="video.html">video</a></li>
       <li><a href="cv.html">cv</a></li>
     </ul>
   </nav>
@@ -557,10 +586,10 @@
         <section class="section" data-section="pasteur" id="pasteur">
           <h2 class="section-title"><strong>1. institut pasteur</strong></h2>
           <div class="image-grid" data-gallery="pasteur">
-            <div class="grid-item"><img src="/api/placeholder/400/320" alt="Pasteur 1" data-desc="Description for Institut Pasteur project 1."></div>
+            <div class="grid-item"><img src="/api/placeholder/400/320" alt="Pasteur 1" data-desc="Description for Institut Pasteur project 1." data-thumbs="/api/placeholder/300/240,/api/placeholder/340/270,/api/placeholder/380/300"></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="Pasteur 2" data-desc="Description for Institut Pasteur project 2."></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="Pasteur 3" data-desc="Description for Institut Pasteur project 3."></div>
-            <div class="grid-item"><img src="/api/placeholder/400/320" alt="Pasteur 4" data-desc="Description for Institut Pasteur project 4."></div>
+            <div class="grid-item"><img src="/api/placeholder/400/320" alt="Pasteur 4" data-desc="Description for Institut Pasteur project 4." data-thumbs="/api/placeholder/320/260,/api/placeholder/360/300"></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="Pasteur 5" data-desc="Description for Institut Pasteur project 5."></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="Pasteur 6" data-desc="Description for Institut Pasteur project 6."></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="Pasteur 7" data-desc="Description for Institut Pasteur project 7."></div>
@@ -573,7 +602,7 @@
           <h2 class="section-title"><strong>2. agence de communication</strong></h2>
           <div class="image-grid" data-gallery="agence">
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="Agence 1" data-desc="Description for Agence de communication project 1."></div>
-            <div class="grid-item"><img src="/api/placeholder/400/320" alt="Agence 2" data-desc="Description for Agence de communication project 2."></div>
+            <div class="grid-item"><img src="/api/placeholder/400/320" alt="Agence 2" data-desc="Description for Agence de communication project 2." data-thumbs="/api/placeholder/300/240,/api/placeholder/340/270,/api/placeholder/380/300"></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="Agence 3" data-desc="Description for Agence de communication project 3."></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="Agence 4" data-desc="Description for Agence de communication project 4."></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="Agence 5" data-desc="Description for Agence de communication project 5."></div>
@@ -586,7 +615,7 @@
           <div class="image-grid" data-gallery="freelance">
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="Freelance 1" data-desc="Description for Freelance project 1."></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="Freelance 2" data-desc="Description for Freelance project 2."></div>
-            <div class="grid-item"><img src="/api/placeholder/400/320" alt="Freelance 3" data-desc="Description for Freelance project 3."></div>
+            <div class="grid-item"><img src="/api/placeholder/400/320" alt="Freelance 3" data-desc="Description for Freelance project 3." data-thumbs="/api/placeholder/300/240,/api/placeholder/340/270,/api/placeholder/380/300,/api/placeholder/420/330"></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="Freelance 4" data-desc="Description for Freelance project 4."></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="Freelance 5" data-desc="Description for Freelance project 5."></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="Freelance 6" data-desc="Description for Freelance project 6."></div>
@@ -596,11 +625,11 @@
         <section class="section" data-section="ensad" id="ensad">
           <h2 class="section-title"><strong>4. ENSAD</strong></h2>
           <div class="image-grid" data-gallery="ensad">
-            <div class="grid-item"><img src="/api/placeholder/400/320" alt="ENSAD 1" data-desc="Description for ENSAD project 1."></div>
+            <div class="grid-item"><img src="/api/placeholder/400/320" alt="ENSAD 1" data-desc="Description for ENSAD project 1." data-thumbs="/api/placeholder/300/240,/api/placeholder/350/280,/api/placeholder/400/320"></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="ENSAD 2" data-desc="Description for ENSAD project 2."></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="ENSAD 3" data-desc="Description for ENSAD project 3."></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="ENSAD 4" data-desc="Description for ENSAD project 4."></div>
-            <div class="grid-item"><img src="/api/placeholder/400/320" alt="ENSAD 5" data-desc="Description for ENSAD project 5."></div>
+            <div class="grid-item"><img src="/api/placeholder/400/320" alt="ENSAD 5" data-desc="Description for ENSAD project 5." data-thumbs="/api/placeholder/310/250,/api/placeholder/370/290"></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="ENSAD 6" data-desc="Description for ENSAD project 6."></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="ENSAD 7" data-desc="Description for ENSAD project 7."></div>
             <div class="grid-item"><img src="/api/placeholder/400/320" alt="ENSAD 8" data-desc="Description for ENSAD project 8."></div>
@@ -638,8 +667,9 @@
         <div class="modal-image-wrap">
           <img src="" alt="" id="modal-img">
         </div>
-        <p class="modal-description" id="modal-desc"></p>
       </div>
+      <div class="modal-thumbnails hidden" id="modal-thumbnails"></div>
+      <p class="modal-description" id="modal-desc"></p>
     </div>
   </div>
 
@@ -711,16 +741,23 @@
     const modal = document.getElementById('modal');
     const modalImg = document.getElementById('modal-img');
     const modalDesc = document.getElementById('modal-desc');
+    const modalThumbnails = document.getElementById('modal-thumbnails');
     const modalClose = document.getElementById('modal-close');
     const modalPrev = document.getElementById('modal-prev');
     const modalNext = document.getElementById('modal-next');
 
-    let currentGallery = [];
+    const allImages = Array.from(document.querySelectorAll('.grid-item img'));
     let currentIndex = 0;
+    let currentSubIndex = -1;
 
-    function openModal(images, index) {
-      currentGallery = images;
+    function getThumbs(img) {
+      const thumbs = img.dataset.thumbs;
+      return thumbs ? thumbs.split(',').map(t => t.trim()).filter(Boolean) : [];
+    }
+
+    function openModal(index) {
       currentIndex = index;
+      currentSubIndex = -1;
       updateModal();
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
@@ -734,28 +771,61 @@
     }
 
     function updateModal() {
-      const img = currentGallery[currentIndex];
-      modalImg.src = img.src;
+      const img = allImages[currentIndex];
+      modalImg.src = currentSubIndex === -1 ? img.src : getThumbs(img)[currentSubIndex];
       modalImg.alt = img.alt;
       modalDesc.textContent = img.dataset.desc || '';
+      renderThumbnails();
     }
 
-    document.querySelectorAll('.image-grid').forEach(grid => {
-      const images = Array.from(grid.querySelectorAll('img'));
-      images.forEach((img, index) => {
-        img.addEventListener('click', () => {
-          openModal(images, index);
+    function renderThumbnails() {
+      modalThumbnails.innerHTML = '';
+      const img = allImages[currentIndex];
+      const thumbs = getThumbs(img);
+
+      if (thumbs.length === 0) {
+        modalThumbnails.classList.add('hidden');
+        return;
+      }
+
+      modalThumbnails.classList.remove('hidden');
+
+      const allThumbs = [img.src, ...thumbs];
+
+      allThumbs.forEach((src, index) => {
+        const thumb = document.createElement('img');
+        thumb.src = src;
+        thumb.alt = index === 0 ? img.alt : img.alt + ' ' + index;
+        thumb.className = 'modal-thumb' + (index === currentSubIndex + 1 ? ' active' : '');
+        thumb.addEventListener('click', function onThumbClick(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          currentSubIndex = index - 1;
+          modalImg.src = src;
+          modalImg.alt = thumb.alt;
+          Array.from(modalThumbnails.children).forEach((child, i) => {
+            child.classList.toggle('active', i === index);
+          });
         });
+        modalThumbnails.appendChild(thumb);
+      });
+    }
+
+    allImages.forEach((img, index) => {
+      img.addEventListener('click', () => {
+        openModal(index);
       });
     });
 
     modalClose.addEventListener('click', closeModal);
     modalPrev.addEventListener('click', () => {
-      currentIndex = (currentIndex - 1 + currentGallery.length) % currentGallery.length;
+      currentIndex = (currentIndex - 1 + allImages.length) % allImages.length;
+      currentSubIndex = -1;
       updateModal();
     });
     modalNext.addEventListener('click', () => {
-      currentIndex = (currentIndex + 1) % currentGallery.length;
+      currentIndex = (currentIndex + 1) % allImages.length;
+      currentSubIndex = -1;
       updateModal();
     });
 
@@ -768,7 +838,8 @@
 
     modal.addEventListener('click', (e) => {
       if (
-        e.target.closest('.modal-image-wrap') ||
+        e.target.closest('.modal-slide') ||
+        e.target.closest('.modal-thumbnails') ||
         e.target.closest('.modal-description') ||
         e.target.closest('.modal-arrow') ||
         e.target.closest('.modal-close')
