@@ -5,11 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Ana Rocha — Portfolio</title>
 
-  <!-- Preconnect for faster font loading -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <!-- All fonts are real Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter&family=Libre+Baskerville&family=Playfair+Display&family=Bodoni+Moda&family=Cormorant+Garamond&family=Antic+Didone&family=Jost&family=Dancing+Script&family=Orbitron&family=VT323&display=swap" rel="stylesheet">
 
   <style>
@@ -21,6 +18,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 0;
     }
 
     body {
@@ -31,23 +29,19 @@
     }
 
     @keyframes fadeInUp {
-      0% {
+      from {
         opacity: 0;
         transform: translateY(24px);
       }
-      100% {
+      to {
         opacity: 1;
         transform: translateY(0);
       }
     }
 
     @keyframes fadeIn {
-      0% {
-        opacity: 0;
-      }
-      100% {
-        opacity: 1;
-      }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     /* Navigation */
@@ -64,6 +58,13 @@
       pointer-events: none;
       opacity: 0;
       animation: fadeIn 1.2s ease-out 0.3s forwards;
+      background: transparent;
+      transition: none;
+    }
+
+    nav.scrolled {
+      background: #000;
+      transition: none;
     }
 
     nav ul {
@@ -74,37 +75,92 @@
       align-items: center;
       gap: clamp(8px, 2.5vw, 40px);
       max-width: 100%;
-      overflow: hidden;
+      overflow-x: auto;
+      scrollbar-width: none;
       pointer-events: auto;
     }
 
+    nav ul::-webkit-scrollbar {
+      display: none;
+    }
+
     nav li {
-      flex-shrink: 1;
-      min-width: 0;
+      flex-shrink: 0;
     }
 
     nav a {
       display: block;
       text-decoration: none;
       color: #fff;
-      font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: clamp(8px, 2.2vw, 12px);
       letter-spacing: 0.04em;
       text-transform: lowercase;
-      transition: opacity 0.3s ease;
       white-space: nowrap;
+      transition: color 0.3s ease, opacity 0.3s ease;
     }
 
     nav a:hover {
       opacity: 0.5;
     }
 
-    /* Hero section with image sequence */
+    nav a.active {
+      color: #888;
+      opacity: 1;
+    }
+
+    /* Back-to-top arrow */
+    .back-to-top {
+      display: flex;
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      z-index: 150;
+      width: 42px;
+      height: 42px;
+      justify-content: center;
+      align-items: center;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #fff;
+      font-family: "Inter", sans-serif;
+      font-size: 24px;
+      text-decoration: none;
+      cursor: pointer;
+
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 1.2s ease, visibility 0s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      opacity: 0.6;
+    }
+
+    @media (max-width: 768px) {
+      .back-to-top {
+        left: 16px;
+        bottom: 16px;
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    /* Hero slideshow */
     .hero {
       position: relative;
       width: 100%;
-      min-height: 100vh;
-      min-height: 100svh;
+      height: 100vh;
+      height: 100svh;
+      min-height: 500px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -117,19 +173,13 @@
 
     .slideshow {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       z-index: 1;
     }
 
     .slide {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       background-size: cover;
       background-position: center;
       opacity: 0;
@@ -140,20 +190,20 @@
       opacity: 1;
     }
 
-    /* Placeholder colored screens */
-    .slide:nth-child(1) { background: #2a2a2a; }
-    .slide:nth-child(2) { background: #4a4a4a; }
-    .slide:nth-child(3) { background: #6a6a6a; }
-    .slide:nth-child(4) { background: #3a3a3a; }
-    .slide:nth-child(5) { background: #5a5a5a; }
+    /* Video inside a slide (works like background-size: cover) */
+    .slide video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
 
     .overlay {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.1);
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
       z-index: 2;
     }
 
@@ -170,7 +220,6 @@
     }
 
     .hero-content h1 {
-      font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: clamp(36px, 12vw, 120px);
       font-weight: 400;
       letter-spacing: -0.03em;
@@ -184,16 +233,15 @@
 
     .learn-more {
       padding: 16px 36px;
-      border: 1px solid rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255,255,255,0.6);
       background: transparent;
       color: #fff;
-      font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: 12px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.4s ease;
-      white-space: nowrap;
       opacity: 0;
       animation: fadeInUp 1.2s ease-out 0.9s forwards;
     }
@@ -203,7 +251,6 @@
       color: #000;
     }
 
-    /* Scroll arrow */
     .scroll-arrow {
       position: absolute;
       bottom: 30px;
@@ -219,35 +266,37 @@
     }
 
     @keyframes bounce {
-      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+      }
       40% { transform: translateX(-50%) translateY(12px); }
       60% { transform: translateX(-50%) translateY(6px); }
     }
 
-    /* Designer section */
+    /* Full-screen title and description */
     .designer-section {
       position: relative;
-      min-height: 100vh;
-      min-height: 100svh;
       width: 100%;
+      height: 100vh;
+      height: 100svh;
+      min-height: 600px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       background: #000;
-      padding: 120px 20px;
-      gap: 0;
+      padding: 100px 20px 40px;
       overflow: hidden;
+      scroll-margin-top: 0;
+      isolation: isolate;
     }
 
     .small-title {
-      font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: 14px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: #888;
-      white-space: nowrap;
       margin-bottom: 24px;
     }
 
@@ -284,7 +333,6 @@
     }
 
     .description {
-      font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: clamp(14px, 2vw, 18px);
       letter-spacing: 0.05em;
       line-height: 1.6;
@@ -297,6 +345,297 @@
 
     .description .highlight {
       color: #fff;
+    }
+
+    /* Portfolio sections */
+    .portfolio-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background: #000;
+      padding: 100px 5vw 80px;
+      scroll-margin-top: 0;
+      isolation: isolate;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      width: 100%;
+      text-align: left;
+      margin: 0 auto 48px;
+      font-size: clamp(26px, 5vw, 54px);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+    }
+
+    .section-heading .section-count {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: #888;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .section-heading .section-label {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: #888;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Landscape artboards */
+    .boards {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    .board {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #151515;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .board:hover {
+      transform: none !important;
+    }
+
+    .board img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: none !important;
+      transform: none !important;
+    }
+
+    .board-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #777;
+      background: #171717;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /*
+      Real boards (images + video): shown in full, never cropped,
+      and never taller than the screen.
+    */
+    .board.media {
+      aspect-ratio: auto;
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .board.media img,
+    .board.media video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: calc(100vh - 48px);
+      max-height: calc(100svh - 48px);
+      object-fit: contain;
+    }
+
+    /* Video grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    .video-card {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #171717;
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      color: #fff;
+      text-align: left;
+    }
+
+    .video-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.25);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .video-card:hover::after {
+      opacity: 1;
+    }
+
+    .video-title {
+      position: absolute;
+      z-index: 2;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .video-card:hover .video-title,
+    .video-card:focus-visible .video-title {
+      opacity: 1;
+    }
+
+    /* Video slideshow modal */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.96);
+      padding: 70px 5vw 40px;
+    }
+
+    .video-modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .modal-video-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #111;
+    }
+
+    .modal-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .modal-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-top: 18px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: lowercase;
+    }
+
+    .modal-controls {
+      display: flex;
+      gap: 12px;
+    }
+
+    .modal-controls button,
+    .modal-close {
+      border: 1px solid #666;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      padding: 10px 16px;
+      font: inherit;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .modal-controls button:hover,
+    .modal-close:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 22px;
+      right: 24px;
+      font-size: 12px;
+    }
+
+    /* CV */
+    .cv-viewer {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #111;
+      border: 1px solid #292929;
+    }
+
+    .cv-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 18px 20px;
+      border-bottom: 1px solid #292929;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+    }
+
+    .cv-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cv-links a {
+      color: #fff;
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .cv-links a:hover {
+      opacity: 0.5;
+    }
+
+    .cv-frame {
+      display: block;
+      width: 100%;
+      height: 75vh;
+      min-height: 500px;
+      border: 0;
+      background: #fff;
     }
 
     /* Footer */
@@ -313,7 +652,6 @@
     }
 
     .footer-title {
-      font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: clamp(24px, 5vw, 40px);
       font-weight: 400;
       letter-spacing: 0.05em;
@@ -326,7 +664,6 @@
       justify-content: center;
       align-items: center;
       gap: 12px;
-      font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: clamp(13px, 2vw, 16px);
       letter-spacing: 0.04em;
     }
@@ -344,13 +681,11 @@
     }
 
     .copyright {
-      font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: 12px;
       letter-spacing: 0.08em;
       color: #666;
     }
 
-    /* Hidden font preloader and measure area */
     .hidden-layer {
       position: fixed;
       top: 0;
@@ -364,14 +699,9 @@
       z-index: -1;
     }
 
-    /* Responsive tweaks */
     @media (max-width: 768px) {
       nav {
         padding: 18px 12px;
-      }
-
-      .hero {
-        padding: 120px 16px 80px;
       }
 
       .hero-content h1 {
@@ -384,7 +714,7 @@
       }
 
       .designer-section {
-        padding: 100px 20px;
+        padding: 100px 20px 40px;
       }
 
       .title-wrapper {
@@ -396,94 +726,475 @@
         padding: 0 10px;
       }
 
+      .portfolio-section {
+        padding: 90px 16px 60px;
+      }
+
+      .section-heading {
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+
+      .section-heading .section-count,
+      .section-heading .section-label {
+        font-size: 10px;
+      }
+
+      .boards {
+        gap: 18px;
+      }
+
+      .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .video-title {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        font-size: 11px;
+      }
+
+      .cv-frame {
+        height: 65vh;
+        min-height: 400px;
+      }
+
       footer {
         padding: 50px 20px 24px;
         gap: 24px;
       }
 
       .contact-line {
-        flex-direction: column;
         gap: 14px;
+      }
+
+      .back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        font-size: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
-<body>
 
-  <nav>
+<body>
+  <nav id="navigation">
     <ul>
-      <li><a href="experience.html">experience professionelle</a></li>
-      <li><a href="photographie.html">photographie</a></li>
-      <li><a href="video.html">video</a></li>
-      <li><a href="illustration.html">illustration</a></li>
-      <li><a href="cv.html">cv</a></li>
+      <li><a href="#graphic-design">graphic design</a></li>
+      <li><a href="#photo">photo</a></li>
+      <li><a href="#illustration">illustration</a></li>
+      <li><a href="#video">video</a></li>
+      <li><a href="#cv">cv</a></li>
     </ul>
   </nav>
+
+  <!-- Back-to-top arrow -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Back to top"
+    title="Back to top"
+  >↑</button>
 
   <div class="hidden-layer" aria-hidden="true">
     <span id="preload-text">Graphic designer</span>
     <div id="measure-box"></div>
   </div>
 
-  <section class="hero">
+  <!-- HERO SLIDESHOW -->
+  <section class="hero" id="home">
     <div class="slideshow">
-      <div class="slide active"></div>
-      <div class="slide"></div>
-      <div class="slide"></div>
-      <div class="slide"></div>
-      <div class="slide"></div>
+      <div class="slide">
+        <video
+          src="https://res.cloudinary.com/kramdp60/video/upload/v1796830195/20250108_100257_znabbr.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        ></video>
+      </div>
+      <div class="slide">
+        <video
+          src="https://res.cloudinary.com/kramdp60/video/upload/v1796831476/20261107_170024_1_aigcak.mp4"
+          autoplay muted loop playsinline preload="auto"
+        ></video>
+      </div>
+      <div class="slide">
+        <video
+          src="https://res.cloudinary.com/kramdp60/video/upload/v1796831432/20261125_154840.mp41796831081442_svcgsq.mp4"
+          autoplay muted loop playsinline preload="auto"
+        ></video>
+      </div>
+      <div class="slide">
+        <video
+          src="https://res.cloudinary.com/kramdp60/video/upload/v1796832021/20260812_105120_1_oxl632.mp4"
+          autoplay muted loop playsinline preload="auto"
+        ></video>
+      </div>
+      <div class="slide">
+        <video
+          src="https://res.cloudinary.com/kramdp60/video/upload/v1796833193/20260922_160808_1_r8biio.mp4"
+          autoplay muted loop playsinline preload="auto"
+        ></video>
+      </div>
     </div>
+
     <div class="overlay"></div>
 
     <div class="hero-content">
-      <h1>ana r portfolio</h1>
-      <button class="learn-more">Learn More</button>
+      <h1>ana rocha</h1>
+      <button class="learn-more" id="learn-more">Learn More</button>
     </div>
 
-    <a href="#designer" class="scroll-arrow">↓</a>
+    <a href="#designer" class="scroll-arrow" aria-label="Scroll to introduction">↓</a>
   </section>
 
+  <!-- TITLE AND DESCRIPTION -->
   <section class="designer-section" id="designer">
     <p class="small-title">ana rocha</p>
+
     <div class="title-wrapper">
       <h2 class="big-title" id="animated-title">Graphic designer</h2>
     </div>
+
     <p class="description">
-      Diplômée de Licence en Design Graphique de 
-      <span class="highlight">l'École nationale supérieure des arts décoratifs (ENSAD)</span> 
-      en juin 2027, je recherche une alternance en 
-      <span class="highlight">Master Graphisme polyvalent</span> 
-      à Paris (mobilité nationale possible) pour commencer en septembre 2027.<br>Rythme : 3 semaines en entreprise, 1 en formation.
+      Diplômée de Licence en Design Graphique de
+      <br><span class="highlight">l'École nationale supérieure des arts décoratifs (ENSAD)</span><br>
+      en juin 2027, je recherche une alternance en<br>
+      <span class="highlight">Master Graphisme polyvalent</span>
+      à Paris (mobilité <br>nationale possible) pour commencer en septembre 2027.
+      <br><br>Rythme : 2 semaines en entreprise, 2 en formation.
     </p>
   </section>
 
+  <!-- GRAPHIC DESIGN -->
+  <section class="portfolio-section" id="graphic-design">
+    <h2 class="section-heading">
+      <span>graphic design</span>
+      <span class="section-count">01 / 03</span>
+    </h2>
+
+    <div class="boards">
+      <!-- Board 1 -->
+      <div class="board media">
+        <img
+          src="https://res.cloudinary.com/kramdp60/image/upload/v1796930979/essaye_portfolio_photo_sqrikl.jpg"
+          alt="Graphic design board 01"
+        >
+      </div>
+
+      <!-- Board 2 -->
+      <div class="board media">
+        <img
+          src="https://res.cloudinary.com/kramdp60/image/upload/v1796930979/essaye_portfolio_photo2_qvtvdp.jpg"
+          alt="Graphic design board 02"
+          loading="lazy"
+        >
+      </div>
+
+      <!-- Board 3 -->
+      <div class="board media">
+        <img
+          src="https://res.cloudinary.com/kramdp60/image/upload/v1796930978/essaye_portfolio_photo3_istjj5.jpg"
+          alt="Graphic design board 03"
+          loading="lazy"
+        >
+      </div>
+
+      <!-- Board 4 (video: muted, looping) -->
+      <div class="board media">
+        <video
+          src="https://res.cloudinary.com/kramdp60/video/upload/v1796931784/planche_6_bxsxxt.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        ></video>
+      </div>
+
+      <!-- Board 5 -->
+      <div class="board media">
+        <img
+          src="https://res.cloudinary.com/kramdp60/image/upload/v1796930978/essaye_portfolio_photo5_umokqu.jpg"
+          alt="Graphic design board 05"
+          loading="lazy"
+        >
+      </div>
+
+      <!-- Board 6 -->
+      <div class="board media">
+        <img
+          src="https://res.cloudinary.com/kramdp60/image/upload/v1796930979/essaye_portfolio_photo6_ad9wrq.jpg"
+          alt="Graphic design board 06"
+          loading="lazy"
+        >
+      </div>
+
+      <!-- Board 7 -->
+      <div class="board media">
+        <img
+          src="https://res.cloudinary.com/kramdp60/image/upload/v1796930979/essaye_portfolio_photo7_tq88kc.jpg"
+          alt="Graphic design board 07"
+          loading="lazy"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO -->
+  <section class="portfolio-section" id="photo">
+    <h2 class="section-heading">
+      <span>photo</span>
+      <span class="section-count">02 / 03</span>
+    </h2>
+
+    <div class="boards">
+      <div class="board">
+        <div class="board-placeholder">photography project 01</div>
+      </div>
+      <div class="board">
+        <div class="board-placeholder">photography project 02</div>
+      </div>
+      <div class="board">
+        <div class="board-placeholder">photography project 03</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ILLUSTRATION -->
+  <section class="portfolio-section" id="illustration">
+    <h2 class="section-heading">
+      <span>illustration</span>
+      <span class="section-count">03 / 03</span>
+    </h2>
+
+    <div class="boards">
+      <div class="board">
+        <div class="board-placeholder">illustration project 01</div>
+      </div>
+      <div class="board">
+        <div class="board-placeholder">illustration project 02</div>
+      </div>
+      <div class="board">
+        <div class="board-placeholder">illustration project 03</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="portfolio-section" id="video">
+    <h2 class="section-heading">
+      <span>video</span>
+      <span class="section-label">SELECTED FILMS</span>
+    </h2>
+
+    <div class="video-grid">
+      <button class="video-card" data-video="0" aria-label="Play video project 01">
+        <video src="videos/video-01.mp4" muted autoplay loop playsinline preload="metadata"></video>
+        <span class="video-title">video project 01</span>
+      </button>
+
+      <button class="video-card" data-video="1" aria-label="Play video project 02">
+        <video src="videos/video-02.mp4" muted autoplay loop playsinline preload="metadata"></video>
+        <span class="video-title">video project 02</span>
+      </button>
+
+      <button class="video-card" data-video="2" aria-label="Play video project 03">
+        <video src="videos/video-03.mp4" muted autoplay loop playsinline preload="metadata"></video>
+        <span class="video-title">video project 03</span>
+      </button>
+
+      <button class="video-card" data-video="3" aria-label="Play video project 04">
+        <video src="videos/video-04.mp4" muted autoplay loop playsinline preload="metadata"></video>
+        <span class="video-title">video project 04</span>
+      </button>
+
+      <button class="video-card" data-video="4" aria-label="Play video project 05">
+        <video src="videos/video-05.mp4" muted autoplay loop playsinline preload="metadata"></video>
+        <span class="video-title">video project 05</span>
+      </button>
+
+      <button class="video-card" data-video="5" aria-label="Play video project 06">
+        <video src="videos/video-06.mp4" muted autoplay loop playsinline preload="metadata"></video>
+        <span class="video-title">video project 06</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- VIDEO SLIDESHOW -->
+  <div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Video slideshow">
+    <button class="modal-close" id="modal-close" aria-label="Close video slideshow">close ✕</button>
+
+    <div class="modal-content">
+      <div class="modal-video-wrap">
+        <video id="modal-video" controls playsinline></video>
+      </div>
+
+      <div class="modal-caption">
+        <span id="modal-title">video project 01</span>
+
+        <div class="modal-controls">
+          <button id="previous-video" aria-label="Previous video">←</button>
+          <button id="next-video" aria-label="Next video">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURRICULUM VITAE -->
+  <section class="portfolio-section" id="cv">
+    <h2 class="section-heading">
+      <span>curriculum vitae</span>
+      <span class="section-label">CV / PDF</span>
+    </h2>
+
+    <div class="cv-viewer">
+      <div class="cv-toolbar">
+        <span>ana rocha — cv</span>
+
+        <div class="cv-links">
+          <a href="YOUR_CV.pdf" target="_blank" rel="noopener noreferrer">open in new tab ↗</a>
+          <a href="YOUR_CV.pdf" download>download pdf ↓</a>
+        </div>
+      </div>
+
+      <iframe
+        class="cv-frame"
+        src="YOUR_CV.pdf"
+        title="Ana Rocha CV PDF viewer">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
   <footer>
-    <h3 class="footer-title">Conact me !</h3>
+    <h3 class="footer-title">Contact me !</h3>
+
     <div class="contact-line">
       <a href="https://www.linkedin.com/in/ana-sofia-medina-rocha-789074311" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="mailto:rocha.ana3442@gmail.com">rocha.ana3442@gmail.com</a>
       <span>07 66 37 31 88</span>
     </div>
+
     <p class="copyright">&copy; Developed on GitHub using open-source materials.</p>
   </footer>
 
   <script>
-    // Slideshow
-    const slides = document.querySelectorAll('.slide');
+    /* Hero slideshow */
+    const slides = document.querySelectorAll(".slide");
     let currentSlide = 0;
 
-    function nextSlide() {
-      slides[currentSlide].classList.remove('active');
-      currentSlide = (currentSlide + 1) % slides.length;
-      slides[currentSlide].classList.add('active');
+    const slideVideos = [...slides].map(slide => slide.querySelector("video"));
+
+    function startSlideVideo(video) {
+      if (!video) return;
+      video.muted = true;
+      try { video.currentTime = 0; } catch (e) {}
+      video.play().catch(() => {});
     }
 
-    setInterval(nextSlide, 3500);
+    /* At the start: only the first slide's video plays, the others wait */
+    slideVideos.forEach((video, i) => {
+      if (!video) return;
+      video.muted = true;
+      if (i === 0) {
+        startSlideVideo(video);
+      } else {
+        video.pause();
+        try { video.currentTime = 0; } catch (e) {}
+      }
+    });
 
-    // Typography animation
-    const title = document.getElementById('animated-title');
-    const preloader = document.getElementById('preload-text');
-    const measureBox = document.getElementById('measure-box');
+    /* Fade in the first slide (same fade as the other slides) once its video is ready */
+    let firstSlideShown = false;
+
+    function showFirstSlide() {
+      if (firstSlideShown) return;
+      firstSlideShown = true;
+      slides[0].classList.add("active");
+    }
+
+    if (slideVideos[0]) {
+      if (slideVideos[0].readyState >= 3) {
+        requestAnimationFrame(() => requestAnimationFrame(showFirstSlide));
+      } else {
+        slideVideos[0].addEventListener("canplay", () => {
+          requestAnimationFrame(() => requestAnimationFrame(showFirstSlide));
+        }, { once: true });
+      }
+    }
+
+    /* Safety: show it anyway if the video takes too long to load */
+    setTimeout(showFirstSlide, 1500);
+
+    setInterval(() => {
+      const previousSlide = currentSlide;
+      slides[previousSlide].classList.remove("active");
+
+      currentSlide = (currentSlide + 1) % slides.length;
+
+      /* Restart the next video from 0 before it fades in */
+      startSlideVideo(slideVideos[currentSlide]);
+      slides[currentSlide].classList.add("active");
+
+      /* Pause the previous video once its fade-out is finished */
+      setTimeout(() => {
+        const video = slideVideos[previousSlide];
+        if (video && previousSlide !== currentSlide) video.pause();
+      }, 1300);
+    }, 2000);
+
+    /* Learn More and arrow */
+    const designerSection = document.getElementById("designer");
+
+    function goToIntroduction() {
+      designerSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
+    document.getElementById("learn-more")
+      .addEventListener("click", goToIntroduction);
+
+    document.querySelector(".scroll-arrow")
+      .addEventListener("click", event => {
+        event.preventDefault();
+        goToIntroduction();
+      });
+
+    /* Animated title typography */
+    const title = document.getElementById("animated-title");
+    const preloader = document.getElementById("preload-text");
+    const measureBox = document.getElementById("measure-box");
+
     const fonts = [
       'Inter, "Helvetica Neue", Helvetica, Arial, sans-serif',
       '"Libre Baskerville", "Times New Roman", Times, serif',
@@ -505,11 +1216,15 @@
     let started = false;
     let lastWindowWidth = window.innerWidth;
 
-    measureBox.style.cssText = 'position:absolute;top:0;left:0;visibility:hidden;white-space:nowrap;line-height:1.1;font-size:' + referenceSize + 'px;';
+    measureBox.style.cssText =
+      "position:absolute;top:0;left:0;visibility:hidden;white-space:nowrap;line-height:1.1;font-size:" +
+      referenceSize + "px;";
+
     measureBox.textContent = title.textContent;
 
     function measureFont(fontFamily) {
       measureBox.style.fontFamily = fontFamily;
+
       return {
         width: measureBox.scrollWidth,
         height: measureBox.scrollHeight
@@ -524,24 +1239,31 @@
 
     function fitTitle() {
       const wrapper = title.parentElement;
-      const wrapperWidth = wrapper.clientWidth - 40;
+      const wrapperWidth = Math.max(1, wrapper.clientWidth - 40);
       const wrapperHeight = wrapper.clientHeight;
       const currentTargetWidth = Math.min(wrapperWidth, targetWidth);
 
       fonts.forEach(font => {
         const metrics = fontMeasurements[font];
+        if (!metrics || !metrics.width || !metrics.height) return;
+
         const widthScale = currentTargetWidth / metrics.width;
         const heightScale = wrapperHeight / metrics.height;
-        fontMeasurements[font + '_scale'] = Math.min(widthScale, heightScale);
+
+        fontMeasurements[font + "_scale"] =
+          Math.min(widthScale, heightScale);
       });
     }
 
     function applyNextFont() {
       const font = fonts[fontIndex];
-      const scale = fontMeasurements[font + '_scale'] || 1;
+      const scale = fontMeasurements[font + "_scale"] || 1;
+
       title.style.fontFamily = font;
-      title.style.fontSize = referenceSize + 'px';
-      title.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+      title.style.fontSize = referenceSize + "px";
+      title.style.transform =
+        "translate(-50%, -50%) scale(" + scale + ")";
+
       fontIndex = (fontIndex + 1) % fonts.length;
     }
 
@@ -551,25 +1273,22 @@
 
       measureAllFonts();
       fitTitle();
-
       applyNextFont();
-      title.classList.add('ready');
+      title.classList.add("ready");
 
       if (!animationInterval) {
         animationInterval = setInterval(applyNextFont, 500);
       }
     }
 
-    // Force every font to load before animating
     async function preloadFonts() {
       const loaders = fonts.map(font => {
-        const family = font.split(',')[0].replace(/["']/g, '');
-        return document.fonts.load('1em ' + family).catch(() => null);
+        const family = font.split(",")[0].replace(/["']/g, "");
+        return document.fonts.load("1em " + family).catch(() => null);
       });
 
       await Promise.all(loaders);
 
-      // Warm glyph cache by rendering each font in hidden preloader
       fonts.forEach(font => {
         preloader.style.fontFamily = font;
         preloader.offsetHeight;
@@ -579,31 +1298,228 @@
     }
 
     preloadFonts();
-
-    // Fallback if font loading hangs
     setTimeout(startAnimation, 3000);
 
-    // Re-fit on resize, but ignore height-only changes (mobile URL bar)
     let resizeTimeout;
-    window.addEventListener('resize', () => {
+
+    window.addEventListener("resize", () => {
       if (!started) return;
 
       const currentWidth = window.innerWidth;
       if (currentWidth === lastWindowWidth) return;
-      lastWindowWidth = currentWidth;
 
+      lastWindowWidth = currentWidth;
       clearTimeout(resizeTimeout);
+
       resizeTimeout = setTimeout(() => {
         measureAllFonts();
         fitTitle();
+        applyNextFont();
       }, 150);
     });
 
-    // Learn more scroll
-    document.querySelector('.learn-more').addEventListener('click', function() {
-      document.getElementById('designer').scrollIntoView({ behavior: 'smooth' });
-    });
-  </script>
+    /* Navigation and back-to-top */
+    const nav = document.getElementById("navigation");
+    const navLinks = [...nav.querySelectorAll("a")];
+    const backToTop = document.getElementById("back-to-top");
 
+    const hero = document.getElementById("home");
+
+    const trackedSections = [
+      document.getElementById("designer"),
+      document.getElementById("graphic-design"),
+      document.getElementById("photo"),
+      document.getElementById("illustration"),
+      document.getElementById("video"),
+      document.getElementById("cv")
+    ];
+
+    let activeSectionId = "";
+
+    function updateNavigation() {
+      const heroBottom = hero.getBoundingClientRect().bottom;
+      const designerTop = designerSection.getBoundingClientRect().top;
+
+      /*
+        Keep the nav transparent while the slideshow is visible.
+        Switch to black only once the introduction section reaches
+        the nav bar, preventing the black background from covering
+        any part of the slideshow.
+      */
+      const showBlackBackground =
+        heroBottom <= 0 &&
+        designerTop <= nav.offsetHeight;
+
+      nav.classList.toggle("scrolled", showBlackBackground);
+
+      /*
+        The back-to-top arrow appears only after the slideshow
+        has completely left the viewport.
+      */
+      backToTop.classList.toggle("visible", heroBottom <= 0);
+
+      let current = "";
+
+      for (const section of trackedSections) {
+        const rect = section.getBoundingClientRect();
+
+        if (
+          rect.top <= nav.offsetHeight + 20 &&
+          rect.bottom > nav.offsetHeight + 20
+        ) {
+          current = section.id;
+        }
+      }
+
+      if (current !== activeSectionId) {
+        activeSectionId = current;
+
+        navLinks.forEach(link => {
+          const isActive =
+            link.getAttribute("href") === "#" + current;
+
+          link.classList.toggle("active", isActive);
+
+          if (isActive) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+    }
+
+    window.addEventListener("scroll", updateNavigation, {
+      passive: true
+    });
+
+    window.addEventListener("resize", updateNavigation);
+    window.addEventListener("load", updateNavigation);
+
+    /* Scroll navigation links to the beginning of each section */
+    navLinks.forEach(link => {
+      link.addEventListener("click", event => {
+        const target = link.getAttribute("href");
+        if (!target || !target.startsWith("#")) return;
+
+        const section = document.querySelector(target);
+        if (!section) return;
+
+        event.preventDefault();
+
+        const top =
+          section.getBoundingClientRect().top + window.scrollY;
+
+        window.scrollTo({
+          top: Math.max(0, top),
+          behavior: "smooth"
+        });
+      });
+    });
+
+    /* Back-to-top button */
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+    /* Video grid and slideshow */
+    const videoCards = [...document.querySelectorAll(".video-card")];
+    const modal = document.getElementById("video-modal");
+    const modalVideo = document.getElementById("modal-video");
+    const modalTitle = document.getElementById("modal-title");
+    const closeModalButton = document.getElementById("modal-close");
+
+    let currentVideoIndex = 0;
+
+    const videoItems = videoCards.map(card => ({
+      src: card.querySelector("video").getAttribute("src"),
+      title: card.querySelector(".video-title").textContent.trim()
+    }));
+
+    function showVideo(index) {
+      currentVideoIndex =
+        (index + videoItems.length) % videoItems.length;
+
+      const item = videoItems[currentVideoIndex];
+
+      modalVideo.pause();
+      modalVideo.src = item.src;
+      modalVideo.load();
+      modalVideo.play().catch(() => {});
+
+      modalTitle.textContent = item.title;
+
+      videoCards.forEach((card, i) => {
+        if (i !== currentVideoIndex) {
+          card.querySelector("video").pause();
+        }
+      });
+    }
+
+    function openVideo(index) {
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      showVideo(index);
+      closeModalButton.focus();
+    }
+
+    function closeVideo() {
+      modalVideo.pause();
+      modalVideo.removeAttribute("src");
+      modalVideo.load();
+
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+
+      videoCards.forEach(card => {
+        const video = card.querySelector("video");
+        video.muted = true;
+        video.play().catch(() => {});
+      });
+    }
+
+    videoCards.forEach((card, index) => {
+      const video = card.querySelector("video");
+
+      video.muted = true;
+      video.play().catch(() => {});
+
+      card.addEventListener("click", () => openVideo(index));
+    });
+
+    document.getElementById("previous-video")
+      .addEventListener("click", () => {
+        showVideo(currentVideoIndex - 1);
+      });
+
+    document.getElementById("next-video")
+      .addEventListener("click", () => {
+        showVideo(currentVideoIndex + 1);
+      });
+
+    closeModalButton.addEventListener("click", closeVideo);
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeVideo();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (!modal.classList.contains("open")) return;
+
+      if (event.key === "Escape") closeVideo();
+      if (event.key === "ArrowLeft") {
+        showVideo(currentVideoIndex - 1);
+      }
+      if (event.key === "ArrowRight") {
+        showVideo(currentVideoIndex + 1);
+      }
+    });
+
+    /* Set the correct initial navigation state */
+    updateNavigation();
+  </script>
 </body>
 </html>
